@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "name": "misc.zip",
+      "path": "misc.zip",
+      "size": 5555560,
+      "url": "https://github.com/ahmazuqi/nevermore-client-data/releases/download/v1.0/misc.zip",
+      "gpu": "all"
+    },
+    {
+      "name": "anim.zip",
+      "path": "anim.zip",
+      "size": 204477039,
+      "url": "https://github.com/ahmazuqi/nevermore-client-data/releases/download/v1.0/anim.zip",
+      "gpu": "all"
+    },
+    {
+      "name": "texdb.zip",
+      "path": "texdb.zip",
+      "size": 309902801,
+      "url": "https://github.com/ahmazuqi/nevermore-client-data/releases/download/v1.0/texdb.zip",
+      "gpu": "all"
+    },
+    {
+      "name": "audio.zip",
+      "path": "audio.zip",
+      "size": 1141095325,
+      "url": "https://github.com/ahmazuqi/nevermore-client-data/releases/download/v1.0/audio.zip",
+      "gpu": "all"
+    }
+  ]
+}
