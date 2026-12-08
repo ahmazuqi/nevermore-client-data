@@ -1,4 +1,5 @@
 {
+  "base_url": "https://github.com/ahmazuqi/nevermore-client-data/releases/download/v-videos/",
   "scenes": [
     "scene1.mp4",
     "scene2.mp4"
