@@ -1,0 +1,389 @@
+/* ═══════════════════════════════════════════════════════════════════
+   PRESTIGE ROLEPLAY — RADIAL INTERACTION MENU
+   Style Sheet
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── RESET & BASE ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    cursor: default;
+}
+
+/* ── CUSTOM PROPERTIES (PRESTIGE PALETTE) ── */
+:root {
+    --navy-primary:    #101A35;
+    --navy-deep:       #0A1022;
+    --navy-dark:       #142447;
+    --prestige-blue:   #3159A5;
+    --blue-violet:     #5866B8;
+    --soft-blue:       #8BA7E8;
+    --white:           #F4F6FC;
+    --muted:           #8995AF;
+    --border:          rgba(112, 143, 220, 0.20);
+    --border-hover:    rgba(88, 102, 184, 0.65);
+    --glass-bg:        rgba(13, 23, 47, 0.92);
+    --item-bg:         rgba(16, 26, 53, 0.78);
+    --item-bg-hover:   rgba(28, 44, 86, 0.90);
+    --item-bg-active:  rgba(49, 89, 165, 0.30);
+    --glow-soft:       rgba(88, 102, 184, 0.18);
+    --glow-hover:      rgba(88, 102, 184, 0.30);
+
+    /* Sizing — clamp keeps it proportional across resolutions */
+    --menu-size:       clamp(340px, 38vmin, 480px);
+    --item-dist:       calc(var(--menu-size) * 0.455);
+    --item-w:          clamp(110px, 14vmin, 148px);
+    --item-h:          clamp(90px,  12vmin, 120px);
+    --center-size:     clamp(90px,  11vmin, 118px);
+    --icon-size:       clamp(26px,  3.6vmin, 38px);
+
+    /* Durations */
+    --dur-open:        240ms;
+    --dur-close:       180ms;
+    --dur-hover:       140ms;
+    --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── BACKGROUND OVERLAY ── */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 22, 0.42);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-open) ease;
+    z-index: 10;
+}
+
+.overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ── RADIAL CONTAINER ── */
+.radial-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width:  var(--menu-size);
+    height: var(--menu-size);
+    transform: translate(-50%, -50%) scale(0.72);
+    transform-origin: center center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+
+    /* Opening animation applied via JS class */
+    transition:
+        opacity   var(--dur-open)  var(--ease-out-expo),
+        transform var(--dur-open)  var(--ease-out-expo);
+}
+
+.radial-container.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.radial-container.closing {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.80);
+    pointer-events: none;
+    transition:
+        opacity   var(--dur-close) ease-in,
+        transform var(--dur-close) ease-in;
+}
+
+/* ── CONNECTOR SVG ── */
+.connector-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.connector-line {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    opacity: 0.5;
+}
+
+/* ── CENTER CORE ── */
+.center-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width:  var(--center-size);
+    height: var(--center-size);
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.center-ring-outer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: radial-gradient(ellipse at center,
+        rgba(49, 89, 165, 0.12) 0%,
+        rgba(13, 23, 47, 0.95)  65%);
+    box-shadow:
+        0 0 24px rgba(88, 102, 184, 0.14),
+        inset 0 0 16px rgba(13, 23, 47, 0.8);
+}
+
+.center-ring-inner {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(88, 102, 184, 0.14);
+    background: transparent;
+}
+
+.center-brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    z-index: 2;
+}
+
+.brand-name {
+    font-size: clamp(9px, 1.3vmin, 13px);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.brand-divider {
+    width: clamp(24px, 3.5vmin, 36px);
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--blue-violet),
+        transparent);
+    opacity: 0.6;
+}
+
+.brand-sub {
+    font-size: clamp(5px, 0.75vmin, 7.5px);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.center-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--blue-violet);
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 6px var(--blue-violet);
+    opacity: 0.75;
+}
+
+/* ── MENU ITEMS ── */
+/*
+   Each item is positioned absolutely at the center, then translated
+   outward along its angle using CSS custom property --angle.
+*/
+.menu-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width:  var(--item-w);
+    height: var(--item-h);
+
+    /*
+      Translate outward by --item-dist along the item's angle,
+      then offset by half-size to center the item on its point.
+    */
+    transform:
+        rotate(var(--angle))
+        translate(var(--item-dist))
+        rotate(calc(-1 * var(--angle)))
+        translate(-50%, -50%);
+
+    cursor: pointer;
+    z-index: 2;
+
+    /* Stagger entrance */
+    opacity: 0;
+    transition: opacity 80ms ease;
+}
+
+.radial-container.visible .menu-item {
+    opacity: 1;
+}
+/* Stagger each item */
+.radial-container.visible .menu-item:nth-child(1) { transition-delay: 60ms;  }
+.radial-container.visible .menu-item:nth-child(2) { transition-delay: 90ms;  }
+.radial-container.visible .menu-item:nth-child(3) { transition-delay: 120ms; }
+.radial-container.visible .menu-item:nth-child(4) { transition-delay: 150ms; }
+
+.item-segment {
+    width: 100%;
+    height: 100%;
+    background: var(--item-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    transition:
+        background     var(--dur-hover) ease,
+        border-color   var(--dur-hover) ease,
+        transform      var(--dur-hover) var(--ease-out-expo),
+        box-shadow     var(--dur-hover) ease;
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(139, 167, 232, 0.05);
+}
+
+/* ── HOVER STATE ── */
+.menu-item:hover .item-segment,
+.menu-item.hovered .item-segment {
+    background: var(--item-bg-hover);
+    border-color: var(--border-hover);
+    transform: scale(1.055);
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.45),
+        0 0 14px var(--glow-hover),
+        inset 0 1px 0 rgba(139, 167, 232, 0.10);
+}
+
+.menu-item:hover .item-icon svg,
+.menu-item.hovered .item-icon svg {
+    stroke: var(--soft-blue);
+    filter: drop-shadow(0 0 5px rgba(139, 167, 232, 0.5));
+}
+
+.menu-item:hover .item-label,
+.menu-item.hovered .item-label {
+    color: var(--white);
+}
+
+/* ── ACTIVE / SELECTED STATE ── */
+.menu-item.active .item-segment {
+    background: var(--item-bg-active);
+    border-color: var(--prestige-blue);
+    transform: scale(0.96);
+    box-shadow:
+        0 2px 10px rgba(49, 89, 165, 0.35),
+        inset 0 0 8px rgba(49, 89, 165, 0.15);
+}
+
+.menu-item.active .item-icon svg {
+    stroke: var(--white);
+}
+
+.menu-item.active .item-label {
+    color: var(--white);
+}
+
+/* ── ITEM CONTENT LAYOUT ── */
+.item-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+}
+
+/* ── ICONS ── */
+.item-icon {
+    width:  var(--icon-size);
+    height: var(--icon-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.item-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--blue-violet);
+    transition: stroke var(--dur-hover) ease, filter var(--dur-hover) ease;
+}
+
+/* ── LABELS ── */
+.item-label {
+    font-size: clamp(7px, 1.0vmin, 10px);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--soft-blue);
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1;
+    transition: color var(--dur-hover) ease;
+}
+
+.item-desc {
+    font-size: clamp(5.5px, 0.75vmin, 8px);
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-align: center;
+    line-height: 1;
+    opacity: 0.75;
+}
+
+/* ── RADIAL BACKGROUND RING ── */
+.radial-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width:  calc(var(--menu-size) * 0.86);
+    height: calc(var(--menu-size) * 0.86);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: radial-gradient(ellipse at center,
+        rgba(49, 89, 165, 0.04) 0%,
+        rgba(10, 16, 34, 0.0)  70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Second decorative ring */
+.radial-container::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width:  calc(var(--menu-size) * 0.62);
+    height: calc(var(--menu-size) * 0.62);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(88, 102, 184, 0.09);
+    pointer-events: none;
+    z-index: 1;
+}
