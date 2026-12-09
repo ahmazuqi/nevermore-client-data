@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRESTIGE — Interaction Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="overlay" class="overlay"></div>
+
+    <div id="radial-container" class="radial-container" aria-label="Interaction Menu">
+
+        <!-- ── CENTER BRANDING ── -->
+        <div class="center-core">
+            <div class="center-ring-outer"></div>
+            <div class="center-ring-inner"></div>
+            <div class="center-brand">
+                <span class="brand-name">PRESTIGE</span>
+                <div class="brand-divider"></div>
+                <span class="brand-sub">INTERACTION MENU</span>
+            </div>
+            <div class="center-dot"></div>
+        </div>
+
+        <!-- ── MENU ITEMS ── -->
+
+        <!-- TOP — PHONE -->
+        <div class="menu-item" data-action="phone" data-angle="270" style="--angle: 270deg;">
+            <div class="item-segment">
+                <div class="item-content">
+                    <div class="item-icon">
+                        <!-- Smartphone SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="1" width="14" height="22" rx="3" ry="3"/>
+                            <line x1="10" y1="4.5" x2="14" y2="4.5"/>
+                            <circle cx="12" cy="19.5" r="0.8" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <span class="item-label">PHONE</span>
+                    <span class="item-desc">Open handphone</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT — INVENTORY -->
+        <div class="menu-item" data-action="inventory" data-angle="0" style="--angle: 0deg;">
+            <div class="item-segment">
+                <div class="item-content">
+                    <div class="item-icon">
+                        <!-- Bag / Backpack SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 4a3 3 0 0 1 6 0"/>
+                            <rect x="4" y="6" width="16" height="14" rx="2.5"/>
+                            <line x1="8" y1="6" x2="8" y2="4"/>
+                            <line x1="16" y1="6" x2="16" y2="4"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                        </svg>
+                    </div>
+                    <span class="item-label">INVENTORY</span>
+                    <span class="item-desc">Open bag</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM — IDENTITY -->
+        <div class="menu-item" data-action="identity" data-angle="90" style="--angle: 90deg;">
+            <div class="item-segment">
+                <div class="item-content">
+                    <div class="item-icon">
+                        <!-- ID Card SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="6" width="20" height="13" rx="2"/>
+                            <circle cx="7.5" cy="11.5" r="2"/>
+                            <line x1="12" y1="10" x2="20" y2="10"/>
+                            <line x1="12" y1="13" x2="18" y2="13"/>
+                            <line x1="4" y1="16.5" x2="10" y2="16.5" stroke-opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <span class="item-label">IDENTITY</span>
+                    <span class="item-desc">Show ID card</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEFT — APPEARANCE -->
+        <div class="menu-item" data-action="appearance" data-angle="180" style="--angle: 180deg;">
+            <div class="item-segment">
+                <div class="item-content">
+                    <div class="item-icon">
+                        <!-- T-Shirt / Clothing SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 7l4-3h8l4 3-3 3v9H7V10L4 7z"/>
+                            <path d="M8 4c0 2.5-1.5 3-1.5 3"/>
+                            <path d="M16 4c0 2.5 1.5 3 1.5 3"/>
+                        </svg>
+                    </div>
+                    <span class="item-label">APPEARANCE</span>
+                    <span class="item-desc">Toys &amp; clothing</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── CONNECTOR LINES ── -->
+        <svg class="connector-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <line class="connector-line" x1="200" y1="200" x2="200" y2="66"/>
+            <line class="connector-line" x1="200" y1="200" x2="334" y2="200"/>
+            <line class="connector-line" x1="200" y1="200" x2="200" y2="334"/>
+            <line class="connector-line" x1="200" y1="200" x2="66" y2="200"/>
+        </svg>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
