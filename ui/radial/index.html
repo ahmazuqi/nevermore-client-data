@@ -1,116 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRESTIGE — Interaction Menu</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Radial Menu</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+    width:100vw; height:100vh;
+    background:transparent;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    user-select:none; -webkit-user-select:none;
+}
+
+/* Overlay backdrop */
+.backdrop {
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.45);
+    opacity:0;
+    transition:opacity .2s ease;
+}
+.backdrop.show { opacity:1; }
+
+/* Radial container */
+.radial {
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%) scale(0.6);
+    opacity:0;
+    transition:transform .22s cubic-bezier(.34,1.56,.64,1), opacity .18s ease;
+    pointer-events:none;
+}
+.radial.show {
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+    pointer-events:all;
+}
+
+/* Center button */
+.center {
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:56px; height:56px;
+    border-radius:50%;
+    background:rgba(30,30,30,.92);
+    border:2px solid rgba(255,255,255,.18);
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(255,255,255,.5);
+    font-size:11px; letter-spacing:.5px;
+    z-index:10;
+}
+
+/* Item buttons */
+.item {
+    position:absolute;
+    width:72px; height:72px;
+    border-radius:50%;
+    background:rgba(22,22,22,.92);
+    border:2px solid rgba(255,255,255,.12);
+    box-shadow:0 4px 20px rgba(0,0,0,.4);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:5px;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+    transform:translate(-50%,-50%);
+}
+.item:active, .item.pressed {
+    transform:translate(-50%,-50%) scale(0.88);
+    background:rgba(60,60,60,.95);
+    border-color:rgba(255,255,255,.35);
+}
+.item .icon { font-size:24px; line-height:1; }
+.item .label {
+    font-size:10px; color:rgba(255,255,255,.75);
+    letter-spacing:.3px; white-space:nowrap;
+}
+
+/* Position items in a circle — 4 items at 45°, 135°, 225°, 315° */
+/* radius 110px */
+.item[data-action="phone"]     { top:calc(50% - 77.78px); left:calc(50% + 77.78px); }
+.item[data-action="inventory"] { top:calc(50% + 77.78px); left:calc(50% + 77.78px); }
+.item[data-action="identity"]  { top:calc(50% + 77.78px); left:calc(50% - 77.78px); }
+.item[data-action="appearance"]{ top:calc(50% - 77.78px); left:calc(50% - 77.78px); }
+
+/* Color accents per item */
+.item[data-action="phone"]      { border-color:rgba(52,199,89,.4);  }
+.item[data-action="inventory"]  { border-color:rgba(255,159,10,.4); }
+.item[data-action="identity"]   { border-color:rgba(10,132,255,.4); }
+.item[data-action="appearance"] { border-color:rgba(255,55,95,.4);  }
+
+.item[data-action="phone"]:active      { border-color:rgba(52,199,89,.9);  }
+.item[data-action="inventory"]:active  { border-color:rgba(255,159,10,.9); }
+.item[data-action="identity"]:active   { border-color:rgba(10,132,255,.9); }
+.item[data-action="appearance"]:active { border-color:rgba(255,55,95,.9);  }
+</style>
 </head>
 <body>
-    <div id="overlay" class="overlay"></div>
 
-    <div id="radial-container" class="radial-container" aria-label="Interaction Menu">
+<div class="backdrop" id="backdrop"></div>
 
-        <!-- ── CENTER BRANDING ── -->
-        <div class="center-core">
-            <div class="center-ring-outer"></div>
-            <div class="center-ring-inner"></div>
-            <div class="center-brand">
-                <span class="brand-name">PRESTIGE</span>
-                <div class="brand-divider"></div>
-                <span class="brand-sub">INTERACTION MENU</span>
-            </div>
-            <div class="center-dot"></div>
-        </div>
+<div class="radial" id="radial">
+    <div class="center">MENU</div>
 
-        <!-- ── MENU ITEMS ── -->
-
-        <!-- TOP — PHONE -->
-        <div class="menu-item" data-action="phone" data-angle="270" style="--angle: 270deg;">
-            <div class="item-segment">
-                <div class="item-content">
-                    <div class="item-icon">
-                        <!-- Smartphone SVG -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="5" y="1" width="14" height="22" rx="3" ry="3"/>
-                            <line x1="10" y1="4.5" x2="14" y2="4.5"/>
-                            <circle cx="12" cy="19.5" r="0.8" fill="currentColor" stroke="none"/>
-                        </svg>
-                    </div>
-                    <span class="item-label">PHONE</span>
-                    <span class="item-desc">Open handphone</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT — INVENTORY -->
-        <div class="menu-item" data-action="inventory" data-angle="0" style="--angle: 0deg;">
-            <div class="item-segment">
-                <div class="item-content">
-                    <div class="item-icon">
-                        <!-- Bag / Backpack SVG -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 4a3 3 0 0 1 6 0"/>
-                            <rect x="4" y="6" width="16" height="14" rx="2.5"/>
-                            <line x1="8" y1="6" x2="8" y2="4"/>
-                            <line x1="16" y1="6" x2="16" y2="4"/>
-                            <line x1="8" y1="13" x2="16" y2="13"/>
-                        </svg>
-                    </div>
-                    <span class="item-label">INVENTORY</span>
-                    <span class="item-desc">Open bag</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- BOTTOM — IDENTITY -->
-        <div class="menu-item" data-action="identity" data-angle="90" style="--angle: 90deg;">
-            <div class="item-segment">
-                <div class="item-content">
-                    <div class="item-icon">
-                        <!-- ID Card SVG -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="6" width="20" height="13" rx="2"/>
-                            <circle cx="7.5" cy="11.5" r="2"/>
-                            <line x1="12" y1="10" x2="20" y2="10"/>
-                            <line x1="12" y1="13" x2="18" y2="13"/>
-                            <line x1="4" y1="16.5" x2="10" y2="16.5" stroke-opacity="0.5"/>
-                        </svg>
-                    </div>
-                    <span class="item-label">IDENTITY</span>
-                    <span class="item-desc">Show ID card</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- LEFT — APPEARANCE -->
-        <div class="menu-item" data-action="appearance" data-angle="180" style="--angle: 180deg;">
-            <div class="item-segment">
-                <div class="item-content">
-                    <div class="item-icon">
-                        <!-- T-Shirt / Clothing SVG -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 7l4-3h8l4 3-3 3v9H7V10L4 7z"/>
-                            <path d="M8 4c0 2.5-1.5 3-1.5 3"/>
-                            <path d="M16 4c0 2.5 1.5 3 1.5 3"/>
-                        </svg>
-                    </div>
-                    <span class="item-label">APPEARANCE</span>
-                    <span class="item-desc">Toys &amp; clothing</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ── CONNECTOR LINES ── -->
-        <svg class="connector-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-            <line class="connector-line" x1="200" y1="200" x2="200" y2="66"/>
-            <line class="connector-line" x1="200" y1="200" x2="334" y2="200"/>
-            <line class="connector-line" x1="200" y1="200" x2="200" y2="334"/>
-            <line class="connector-line" x1="200" y1="200" x2="66" y2="200"/>
-        </svg>
-
+    <div class="item" data-action="phone">
+        <span class="icon">📱</span>
+        <span class="label">Phone</span>
     </div>
+    <div class="item" data-action="inventory">
+        <span class="icon">🎒</span>
+        <span class="label">Inventory</span>
+    </div>
+    <div class="item" data-action="identity">
+        <span class="icon">🪪</span>
+        <span class="label">ID Card</span>
+    </div>
+    <div class="item" data-action="appearance">
+        <span class="icon">👕</span>
+        <span class="label">Looks</span>
+    </div>
+</div>
 
-    <script src="js/app.js"></script>
+<script>
+(function() {
+    'use strict';
+
+    var radial   = document.getElementById('radial');
+    var backdrop = document.getElementById('backdrop');
+    var visible  = false;
+
+    // ── CEF API ───────────────────────────────────────────────────────
+    // window.cef diinject oleh WebView setelah halaman load
+    // Kalau belum ada (browser biasa), pakai mock
+    function getCef() { return window.cef || null; }
+
+    // ── Show / Hide ───────────────────────────────────────────────────
+    function show() {
+        if (visible) return;
+        visible = true;
+        radial.classList.add('show');
+        backdrop.classList.add('show');
+    }
+
+    function hide() {
+        if (!visible) return;
+        visible = false;
+        radial.classList.remove('show');
+        backdrop.classList.remove('show');
+    }
+
+    // ── Item tap ──────────────────────────────────────────────────────
+    function handleAction(action) {
+        hide();
+        var cef = getCef();
+        if (cef) {
+            // Kirim ke server: OnMobileCefEvent(playerid, RADIAL_BROWSER_ID, "radial:action", action)
+            cef.emit('radial:action', action);
+        }
+    }
+
+    // Pasang listener ke tiap item
+    document.querySelectorAll('.item').forEach(function(el) {
+        el.addEventListener('click', function() {
+            handleAction(el.getAttribute('data-action'));
+        });
+        // Touch feedback
+        el.addEventListener('touchstart', function() { el.classList.add('pressed'); }, {passive:true});
+        el.addEventListener('touchend',   function() { el.classList.remove('pressed'); }, {passive:true});
+    });
+
+    // Klik backdrop → tutup menu
+    backdrop.addEventListener('click', function() {
+        hide();
+        var cef = getCef();
+        if (cef) cef.emit('radial:close', '');
+    });
+
+    // ── Server events ─────────────────────────────────────────────────
+    // Dipanggil oleh MobileCef_EmitEvent(playerid, RADIAL_BROWSER_ID, "radial:open", "")
+    function setupEvents() {
+        var cef = getCef();
+        if (!cef) return;
+
+        cef.on('radial:open',  function() { show(); });
+        cef.on('radial:close', function() { hide(); });
+    }
+
+    // Coba setup sekarang, ulangi kalau cef belum tersedia
+    if (getCef()) {
+        setupEvents();
+    } else {
+        var tries = 0;
+        var interval = setInterval(function() {
+            if (getCef() || ++tries > 20) {
+                clearInterval(interval);
+                setupEvents();
+            }
+        }, 100);
+    }
+
+    // Auto-show saat halaman dimuat (server sudah kirim radial:open sebelum page ready)
+    window.addEventListener('radial:open', function() { show(); });
+    window.addEventListener('radial:close', function() { hide(); });
+})();
+</script>
 </body>
 </html>
