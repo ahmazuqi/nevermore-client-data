@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Mobile Icon</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+    width:100vw; height:100vh;
+    background:transparent;
+    overflow:hidden;
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    user-select:none; -webkit-user-select:none;
+}
+
+.icon-container {
+    position:fixed;
+    bottom:20px; right:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:flex-end;
+    z-index:1000;
+}
+
+.icon-wrap { position:relative; }
+
+.icon-btn {
+    width:58px; height:58px;
+    border-radius:50%;
+    background:rgba(20,20,22,0.85);
+    border:2px solid rgba(255,255,255,0.18);
+    box-shadow:0 4px 14px rgba(0,0,0,0.35);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:transform .15s ease, border-color .15s ease;
+    animation:slideIn .45s ease-out backwards;
+}
+
+.icon-btn:active {
+    transform:scale(0.88);
+    border-color:rgba(255,255,255,0.5);
+}
+
+.icon-btn span { font-size:24px; line-height:1; }
+
+.icon-wrap:nth-child(1) .icon-btn { animation-delay:.05s; }
+.icon-wrap:nth-child(2) .icon-btn { animation-delay:.12s; }
+.icon-wrap:nth-child(3) .icon-btn { animation-delay:.19s; }
+.icon-wrap:nth-child(4) .icon-btn { animation-delay:.26s; }
+.icon-wrap:nth-child(5) .icon-btn { animation-delay:.33s; }
+
+.icon-btn.menu      { border-color:rgba(102,126,234,.45); }
+.icon-btn.inventory { border-color:rgba(250,112,154,.45); }
+.icon-btn.phone     { border-color:rgba(67,233,123,.45); }
+.icon-btn.identity  { border-color:rgba(10,132,255,.45); }
+.icon-btn.appearance{ border-color:rgba(255,159,10,.45); }
+
+.icon-btn.menu:active      { border-color:rgba(102,126,234,.95); }
+.icon-btn.inventory:active { border-color:rgba(250,112,154,.95); }
+.icon-btn.phone:active     { border-color:rgba(67,233,123,.95); }
+.icon-btn.identity:active  { border-color:rgba(10,132,255,.95); }
+.icon-btn.appearance:active{ border-color:rgba(255,159,10,.95); }
+
+.icon-badge {
+    position:absolute;
+    top:-4px; right:-4px;
+    background:#ff4d4d;
+    color:#fff;
+    border-radius:50%;
+    min-width:20px; height:20px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:bold;
+    border:2px solid #fff;
+    opacity:0; transform:scale(0);
+    transition:all .25s ease;
+    z-index:2;
+}
+.icon-badge.show { opacity:1; transform:scale(1); }
+
+.notify {
+    position:fixed;
+    top:20px; left:50%;
+    transform:translateX(-50%);
+    background:rgba(15,15,18,0.88);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+    font-size:13px;
+    border:1px solid rgba(255,255,255,0.15);
+    box-shadow:0 4px 18px rgba(0,0,0,0.4);
+    opacity:0;
+    transition:opacity .25s ease;
+    z-index:2000;
+    pointer-events:none;
+    max-width:80vw;
+    text-align:center;
+}
+.notify.show { opacity:1; }
+
+@keyframes slideIn {
+    from { transform:translateX(80px); opacity:0; }
+    to   { transform:translateX(0); opacity:1; }
+}
+</style>
+</head>
+<body>
+
+<div class="notify" id="notify"></div>
+
+<div class="icon-container">
+    <div class="icon-wrap">
+        <div class="icon-btn menu" data-action="menu"><span>â˜°</span></div>
+        <div class="icon-badge" id="badge-menu"></div>
+    </div>
+    <div class="icon-wrap">
+        <div class="icon-btn inventory" data-action="inventory"><span>ðŸŽ’</span></div>
+        <div class="icon-badge" id="badge-inventory"></div>
+    </div>
+    <div class="icon-wrap">
+        <div class="icon-btn phone" data-action="phone"><span>ðŸ“±</span></div>
+        <div class="icon-badge" id="badge-phone"></div>
+    </div>
+    <div class="icon-wrap">
+        <div class="icon-btn identity" data-action="identity"><span>ðŸªª</span></div>
+        <div class="icon-badge" id="badge-identity"></div>
+    </div>
+    <div class="icon-wrap">
+        <div class="icon-btn appearance" data-action="appearance"><span>ðŸ‘•</span></div>
+        <div class="icon-badge" id="badge-appearance"></div>
+    </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+function cef(){ return window.cef || null; }
+
+function emit(name, data){
+    var c = cef();
+    if(c) cef().emit(name, data === undefined ? '' : data);
+}
+
+document.querySelectorAll('.icon-btn').forEach(function(el){
+    el.addEventListener('click', function(){
+        emit('icon:clicked', el.getAttribute('data-action'));
+    });
+});
+
+function updateBadge(icon, count){
+    var b = document.getElementById('badge-' + icon);
+    if(!b) return;
+    if(count > 0){
+        b.textContent = count > 99 ? '99+' : count;
+        b.classList.add('show');
+    } else {
+        b.classList.remove('show');
+    }
+}
+
+var notifyTimer;
+function showNotify(msg, dur){
+    var n = document.getElementById('notify');
+    n.textContent = msg;
+    n.classList.add('show');
+    clearTimeout(notifyTimer);
+    notifyTimer = setTimeout(function(){ n.classList.remove('show'); }, dur || 2500);
+}
+
+function setup(){
+    var c = cef();
+    if(!c) return;
+    c.on('icon:setBadge', function(d){
+        try { var p = JSON.parse(d); updateBadge(p.icon, p.count); } catch(e){}
+    });
+    c.on('icon:notify', function(d){
+        try { var p = JSON.parse(d); showNotify(p.message); } catch(e){}
+    });
+}
+
+if(cef()) setup();
+else {
+    var tries = 0;
+    var iv = setInterval(function(){
+        if(cef() || ++tries > 20){ clearInterval(iv); setup(); }
+    }, 100);
+}
+
+emit('icon:ready', JSON.stringify({ ts: Date.now() }));
+})();
+</script>
+</body>
+</html>
