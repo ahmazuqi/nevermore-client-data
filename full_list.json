@@ -1,8 +1,1 @@
-{
-  "files": [
-    {"name":"misc.zip","path":"misc.zip","size":5555560,"url":"https://archive.org/download/prestige-rp-gamedata/misc.zip","gpu":"all"},
-    {"name":"anim.zip","path":"anim.zip","size":204477009,"url":"https://archive.org/download/prestige-rp-gamedata/anim.zip","gpu":"all"},
-    {"name":"texdb.zip","path":"texdb.zip","size":551001041,"url":"https://archive.org/download/prestige-rp-gamedata/texdb.zip","gpu":"all"},
-    {"name":"audio.zip","path":"audio.zip","size":1142618949,"url":"https://archive.org/download/prestige-rp-gamedata/audio.zip","gpu":"all"}
-  ]
-}
+{"files":[{"name":"misc.zip","path":"misc.zip","size":5555560,"url":"https://archive.org/download/prestige-rp-gamedata/misc.zip","gpu":"all"},{"name":"anim.zip","path":"anim.zip","size":203770757,"url":"https://archive.org/download/prestige-rp-gamedata/anim.zip","gpu":"all"},{"name":"texdb.zip","path":"texdb.zip","size":551001041,"url":"https://archive.org/download/prestige-rp-gamedata/texdb.zip","gpu":"all"},{"name":"audio.zip","path":"audio.zip","size":1142619817,"url":"https://archive.org/download/prestige-rp-gamedata/audio.zip","gpu":"all"}]}
