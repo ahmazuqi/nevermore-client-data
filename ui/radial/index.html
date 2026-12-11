@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <title>PTRP Radial Menu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <style>
+        :root {
+            --bg: #04040f;
+            --bg2: #160a3a;
+            --cyan: #27f0ff;
+            --mag: #ff2e9a;
+            --yel: #ffe14a;
+            --vio: #a24dff;
+            --grn: #19ffb0;
+            --ink: #e9f1ff;
+            --glass: rgba(12,10,44,.78);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: dark;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) { --bg: #04040f; }
+        }
+
+        :root[data-theme="dark"] { --bg: #04040f; }
+
+        html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+        * { box-sizing: border-box; }
+
+        html, body { margin: 0; height: 100%; }
+
+        body {
+            background: transparent;
+            color: var(--ink);
+            font-family: Rajdhani, "Segoe UI", system-ui, sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* latar */
+        #grid {
+            position: fixed;
+            left: -50%;
+            right: -50%;
+            bottom: 0;
+            height: 55%;
+            background:
+                linear-gradient(90deg, rgba(255,46,154,.45) 1px, transparent 1px) 0 0 / 60px 60px,
+                linear-gradient(0deg, rgba(39,240,255,.35) 1px, transparent 1px) 0 0 / 60px 60px;
+            transform: perspective(420px) rotateX(62deg);
+            transform-origin: 50% 100%;
+            mask: linear-gradient(0deg, #000 10%, transparent 90%);
+            -webkit-mask: linear-gradient(0deg, #000 10%, transparent 90%);
+            animation: gridmove 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridmove { to { background-position: 0 0, 0 60px; } }
+
+        #glow {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,46,154,.22), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(39,240,255,.2), transparent 40%);
+            pointer-events: none;
+        }
+
+        #scan {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 120px;
+            top: -120px;
+            background: linear-gradient(180deg, transparent, rgba(39,240,255,.09), transparent);
+            animation: scan 7s linear infinite;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        @keyframes scan { to { top: 100%; } }
+
+        /* HUD */
+        .corner {
+            position: fixed;
+            width: 46px;
+            height: 46px;
+            border: 3px solid var(--cyan);
+            z-index: 4;
+            filter: drop-shadow(0 0 6px var(--cyan));
+        }
+
+        .c1 { left: 14px; top: calc(14px + env(safe-area-inset-top, 0px)); border-right: 0; border-bottom: 0; }
+        .c2 { right: 14px; top: calc(14px + env(safe-area-inset-top, 0px)); border-left: 0; border-bottom: 0; border-color: var(--mag); filter: drop-shadow(0 0 6px var(--mag)); }
+        .c3 { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); border-right: 0; border-top: 0; border-color: var(--mag); filter: drop-shadow(0 0 6px var(--mag)); }
+        .c4 { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); border-left: 0; border-top: 0; }
+
+        .hud {
+            position: fixed;
+            z-index: 4;
+            font-weight: 700;
+            letter-spacing: .12em;
+            font-size: 15px;
+            color: #9fb4ff;
+            line-height: 1.35;
+        }
+
+        .hud b {
+            display: block;
+            font: 900 22px Orbitron, sans-serif;
+            letter-spacing: .14em;
+            color: #fff;
+            text-shadow: 0 0 10px var(--cyan), 2px 0 var(--mag), -2px 0 var(--cyan);
+            animation: glitch 5s steps(1) infinite;
+        }
+
+        @keyframes glitch {
+            0%, 92%, 100% { transform: none; }
+            93%  { transform: translate(3px, 0);   clip-path: inset(20% 0 40% 0); }
+            95%  { transform: translate(-3px, 1px); clip-path: inset(60% 0 5% 0); }
+            97%  { transform: none;                 clip-path: none; }
+        }
+
+        .tl { left: 32px;  top: calc(30px + env(safe-area-inset-top, 0px)); }
+        .tr { right: 32px; top: calc(30px + env(safe-area-inset-top, 0px)); text-align: right; }
+        .bl { left: 32px;  bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+        .br { right: 32px; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); text-align: right; }
+
+        .dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--grn);
+            box-shadow: 0 0 10px var(--grn);
+            margin-right: 8px;
+            animation: blink 1.4s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: .25; } }
+
+        #clock {
+            font: 700 26px Orbitron, sans-serif;
+            color: var(--cyan);
+            text-shadow: 0 0 12px var(--cyan);
+            letter-spacing: .08em;
+        }
+
+        .eq { display: flex; gap: 3px; align-items: flex-end; height: 22px; margin-top: 6px; }
+
+        .eq i {
+            width: 5px;
+            height: 100%;
+            background: var(--mag);
+            box-shadow: 0 0 6px var(--mag);
+            transform-origin: bottom;
+            animation: eq 1s ease-in-out infinite;
+        }
+
+        .eq i:nth-child(2n)  { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); animation-duration: .7s; }
+        .eq i:nth-child(3n)  { animation-duration: 1.3s; animation-delay: -.4s; }
+
+        @keyframes eq {
+            0%, 100% { transform: scaleY(.2); }
+            50%       { transform: scaleY(1); }
+        }
+
+        kbd {
+            font: 700 14px Rajdhani, sans-serif;
+            border: 1.5px solid var(--yel);
+            color: var(--yel);
+            padding: 1px 7px;
+            margin-left: 4px;
+            clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+        }
+
+        /* menu */
+        #stage {
+            width: 84vmin;
+            height: 84vmin;
+            max-width: 760px;
+            max-height: 760px;
+            position: relative;
+            z-index: 3;
+            transition: opacity .3s linear;
+            will-change: opacity;
+            transform: translateZ(0);
+        }
+
+        #stage.closed { opacity: 0; pointer-events: none; }
+
+        #radar {
+            position: absolute;
+            inset: 6%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent 0 78%, rgba(39,240,255,.28) 100%);
+            animation: rot 4s linear infinite;
+            mask: radial-gradient(circle, transparent 24%, #000 25%);
+            -webkit-mask: radial-gradient(circle, transparent 24%, #000 25%);
+        }
+
+        @keyframes rot { to { transform: rotate(360deg); } }
+
+        svg { width: 100%; height: 100%; overflow: visible; display: block; position: relative; }
+
+        .seg          { cursor: pointer; outline: none; }
+        .seg .shape   { fill: url(#fillG); stroke: var(--c); stroke-width: 2.5; transition: filter .2s; }
+        .seg .wash    { fill: var(--c); opacity: 0; transition: opacity .2s; }
+        .seg .acc     { fill: none; stroke: var(--c); stroke-linecap: butt; }
+
+        .seg:hover .shape,
+        .seg:focus-visible .shape,
+        .seg.on .shape { stroke-width: 4.5; }
+
+        .seg:hover .wash,
+        .seg:focus-visible .wash,
+        .seg.on .wash  { opacity: .28; }
+
+        .seg:active .wash { opacity: .5; }
+
+        .seg .ic        { transition: transform .2s; transform-box: fill-box; }
+        .seg:hover .ic  { transform: translateY(-4px) scale(1.08); }
+
+        .lbl  { font: 700 25px Rajdhani, "Segoe UI", Arial, sans-serif; letter-spacing: .08em; fill: #fff; text-anchor: middle; }
+
+        .key rect { fill: rgba(8,8,34,.95); stroke: var(--c); stroke-width: 2; }
+        .key text { font: 700 20px Rajdhani, sans-serif; fill: var(--c); text-anchor: middle; }
+
+        .ico   { fill: rgba(255,255,255,.06); stroke: var(--c); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+        .ico-l { fill: none; stroke: var(--c); stroke-width: 3.5; stroke-linecap: round; }
+
+        .ring     { fill: none; }
+        .logoRing { fill: none; stroke: var(--cyan); stroke-width: 4; }
+
+        .dflt-p { font: 900 54px Orbitron, sans-serif; fill: #fff; text-anchor: middle; }
+        .tick   { font: 700 15px Rajdhani, sans-serif; fill: #6f84d8; letter-spacing: .2em; text-anchor: middle; }
+
+        button.b {
+            font: 700 16px Rajdhani, sans-serif;
+            color: var(--ink);
+            background: var(--glass);
+            border: 1.5px solid var(--cyan);
+            padding: 9px 16px;
+            cursor: pointer;
+            transition: box-shadow .2s, background .2s;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        }
+
+        button.b:hover,
+        button.b:focus-visible {
+            box-shadow: 0 0 14px var(--cyan);
+            background: rgba(40,50,140,.8);
+            outline: none;
+        }
+
+        #toast {
+            position: fixed;
+            top: calc(18px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translate(-50%, -90px);
+            background: var(--glass);
+            border: 1.5px solid var(--cyan);
+            padding: 10px 22px;
+            font: 700 18px Rajdhani, sans-serif;
+            letter-spacing: .06em;
+            box-shadow: 0 0 22px rgba(39,240,255,.5);
+            transition: transform .3s;
+            z-index: 8;
+            max-width: 90vw;
+            text-align: center;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+
+        #toast.show { transform: translate(-50%, 0); }
+
+        #open {
+            display: none;
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            width: max-content;
+            height: max-content;
+            font-size: 20px;
+            padding: 14px 28px;
+            z-index: 7;
+        }
+
+        #stage.closed ~ #open { display: block; }
+
+        @media (max-width: 640px) {
+            .bl, .br     { display: none; }
+            .hud         { font-size: 12px; }
+            .hud b       { font-size: 17px; }
+            #clock       { font-size: 20px; }
+            .tl          { left: 26px; }
+            .tr          { right: 26px; }
+        }
+
+        @keyframes fin { from { opacity: 0; } }
+
+        #stage { animation: fin .4s ease; }
+    </style>
+</head>
+<body>
+
+<div id="stage">
+    <svg viewBox="0 0 800 800" aria-label="Menu radial PTRP">
+        <defs>
+            <linearGradient id="fillG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0a1250" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#210b4f" stop-opacity=".35"/>
+            </linearGradient>
+            <radialGradient id="core">
+                <stop offset="0" stop-color="#16226f"/>
+                <stop offset="1" stop-color="#05061c"/>
+            </radialGradient>
+        </defs>
+        <circle cx="400" cy="400" r="192" fill="#05061a" opacity=".12"/>
+        <!-- cincin dekorasi luar -->
+        <g><circle class="ring" cx="400" cy="400" r="388" stroke="#27f0ff" stroke-width="12" stroke-dasharray="2 26" opacity=".55"/></g>
+        <g><circle class="ring" cx="400" cy="400" r="376" stroke="#ff2e9a" stroke-width="2" stroke-dasharray="120 30 20 30" opacity=".8"/></g>
+        <g class="spin"><circle class="ring" cx="400" cy="400" r="170" stroke="#27f0ff" stroke-width="3" stroke-dasharray="46 22"/></g>
+        <g class="spinr"><circle class="ring" cx="400" cy="400" r="162" stroke="#ff2e9a" stroke-width="2" stroke-dasharray="4 10" opacity=".8"/></g>
+        <g id="deco"></g>
+        <g id="segs"></g>
+        <g id="logoCenter">
+            <circle cx="400" cy="400" r="150" fill="url(#core)" opacity=".45"/>
+            <g class="spin"><polygon id="hex" fill="none" stroke="#ff2e9a" stroke-width="2.5" opacity=".9"/></g>
+            <text class="dflt-p" id="dflt" x="400" y="420">PTRP</text>
+            <circle class="logoRing" cx="400" cy="400" r="150"/>
+        </g>
+    </svg>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function () {
+    // ── Radial menu logic ────────────────────────────────────────────────────
+    var C = 400, R1 = 178, R2 = 362, HALF = 33;
+
+    function P(r, a) {
+        a = a * Math.PI / 180;
+        return [C + r * Math.cos(a), C + r * Math.sin(a)];
+    }
+
+    function seg(a) {
+        var s = P(R2, a - HALF), e = P(R2, a + HALF), e2 = P(R1, a + HALF), s2 = P(R1, a - HALF);
+        return 'M' + s + 'A' + R2 + ' ' + R2 + ' 0 0 1 ' + e + 'L' + e2 + 'A' + R1 + ' ' + R1 + ' 0 0 0 ' + s2 + 'Z';
+    }
+
+    function arc(r, a1, a2) {
+        return 'M' + P(r, a1) + 'A' + r + ' ' + r + ' 0 0 1 ' + P(r, a2);
+    }
+
+    var I = {
+        inv: '<path class="ico" d="M-22-8a22 22 0 0 1 44 0v30a8 8 0 0 1-8 8h-28a8 8 0 0 1-8-8z"/><path class="ico-l" d="M-10-26v-6a10 10 0 0 1 20 0v6M-12 4h24M-12 18h24"/><rect class="ico" x="-12" y="2" width="24" height="18" rx="4"/>',
+        ph:  '<rect class="ico" x="-18" y="-32" width="36" height="64" rx="8"/><path class="ico-l" d="M-6-26h12M-4 26h8"/><path class="ico-l" d="M-6-6v14M-6-6h8a5 5 0 0 1 0 10h-8"/>',
+        cl:  '<path class="ico" d="M-14-28l-22 12 7 14 8-4v32h42v-32l8 4 7-14-22-12a14 14 0 0 1-28 0z" transform="scale(.9)"/><path class="ico" d="M6 18h28l6 8H0z" transform="translate(6 -2)"/>',
+        id:  '<rect class="ico" x="-34" y="-22" width="68" height="44" rx="6"/><circle class="ico-l" cx="-16" cy="-6" r="7"/><path class="ico-l" d="M-26 14a10 10 0 0 1 20 0M0-10h24M0 0h24M0 10h18"/>',
+        x:   '<circle class="ico" cx="0" cy="0" r="30"/><path class="ico-l" d="M-12-12l24 24M12-12l-24 24" stroke-width="6"/>'
+    };
+
+    var items = [
+        { id: 'inv', t: 'INVENTORY',      k: '1',   a: -90,  c: '#27f0ff', m: 'Membuka Inventory'      },
+        { id: 'cl',  t: 'TOYS / CLOTHES', k: '3',   a: -18,  c: '#ffe14a', m: 'Membuka Toys / Clothes' },
+        { id: 'x',   t: 'CLOSE',          k: 'ESC', a:  54,  c: '#ff2e9a', m: 'Menu ditutup'           },
+        { id: 'id',  t: 'SHOW KTP',       k: '4',   a: 126,  c: '#a24dff', m: 'Menampilkan KTP'        },
+        { id: 'ph',  t: 'PHONE',          k: '2',   a: 198,  c: '#19ffb0', m: 'Membuka Phone'          }
+    ];
+
+    var g = document.getElementById('segs'), html = '';
+    items.forEach(function (it, i) {
+        var p = P(272, it.a), kw = it.k.length > 1 ? 52 : 36;
+        html += '<g class="seg" style="--c:' + it.c + '" tabindex="0" role="button" aria-label="' + it.t + '" data-i="' + i + '">' +
+            '<path class="shape" d="' + seg(it.a) + '"/>' +
+            '<path class="wash" d="' + seg(it.a) + '"/>' +
+            '<path class="acc" stroke-width="4" d="' + arc(R1 + 10, it.a - HALF + 8, it.a + HALF - 8) + '"/>' +
+            '<path class="acc" stroke-width="7" d="' + arc(R2 - 9, it.a - 14, it.a + 14) + '"/>' +
+            '<g transform="translate(' + p[0] + ' ' + p[1] + ')">' +
+                '<g class="ic" transform="translate(0 -34)">' + I[it.id] + '</g>' +
+                '<text class="lbl" y="30">' + it.t + '</text>' +
+                '<g class="key" transform="translate(0 46)"><rect x="' + (-kw / 2) + '" y="0" width="' + kw + '" height="32" rx="3"/><text y="23">' + it.k + '</text></g>' +
+            '</g></g>';
+    });
+    g.innerHTML = html;
+
+    /* dekorasi: berlian di celah, tick derajat, segitiga penunjuk, hexagon tengah */
+    var d = '';
+    items.forEach(function (it) {
+        var a = it.a + HALF + 3, p = P(270, a);
+        d += '<rect x="-6" y="-6" width="12" height="12" fill="' + it.c + '" transform="translate(' + p[0] + ' ' + p[1] + ') rotate(45)"/>';
+    });
+
+    var lbls = [['N-01', -90], ['E-22', 0], ['S-37', 90], ['W-48', 180]];
+    lbls.forEach(function (l) {
+        var t = P(408, l[1]);
+        d += '<text class="tick" x="' + t[0] + '" y="' + (t[1] + 5) + '">' + l[0] + '</text>';
+    });
+
+    var mj = '', mn = '', k;
+    for (k = 0; k < 72; k++) {
+        var a = k * 5, l = k % 6 === 0 ? 14 : 6, s = P(196, a), e = P(196 - l, a), q = 'M' + s + 'L' + e;
+        if (k % 6 === 0) mj += q; else mn += q;
+    }
+    d += '<path d="' + mj + '" stroke="#27f0ff" stroke-width="2.5" opacity=".55"/>' +
+         '<path d="' + mn + '" stroke="#27f0ff" stroke-width="1.2" opacity=".55"/>';
+    document.getElementById('deco').innerHTML = d;
+
+    var hp = [];
+    for (k = 0; k < 6; k++) { hp.push(P(158, k * 60 - 30).join(',')); }
+    document.getElementById('hex').setAttribute('points', hp.join(' '));
+
+    // ── Mobile CEF bridge (samp-mobile-cef) ──────────────────────────────────
+    // Mobile CEF menyuntikkan window.cef langsung; poll sampai tersedia.
+    var _cefPending = [];   // {event, fn} yang didaftarkan sebelum cef siap
+    var _cefFlushed = false;
+
+    function _hasCef() {
+        return typeof window.cef !== 'undefined' &&
+               typeof window.cef.on   === 'function' &&
+               typeof window.cef.emit === 'function';
+    }
+
+    function _cefEmit(eventName, data) {
+        if (_hasCef()) {
+            window.cef.emit(eventName, data);
+        }
+    }
+
+    function _cefOn(eventName, fn) {
+        if (_hasCef()) {
+            window.cef.on(eventName, fn);
+        } else {
+            _cefPending.push({ event: eventName, fn: fn });
+        }
+    }
+
+    function _cefFlush() {
+        if (_cefFlushed || !_hasCef()) return;
+        _cefFlushed = true;
+        for (var i = 0; i < _cefPending.length; i++) {
+            try { window.cef.on(_cefPending[i].event, _cefPending[i].fn); } catch (e) {}
+        }
+        _cefPending = [];
+    }
+
+    var _cefTries = 0;
+    var _cefTimer = setInterval(function () {
+        _cefTries++;
+        if (_hasCef()) {
+            clearInterval(_cefTimer);
+            _cefFlush();
+        }
+        if (_cefTries > 50) clearInterval(_cefTimer); // 5 detik max
+    }, 100);
+
+    // ── Logika menu ──────────────────────────────────────────────────────────
+    var stage = document.getElementById('stage');
+    var toast = document.getElementById('toast');
+    var tt;
+
+    function say(m) {
+        toast.textContent = m;
+        toast.classList.add('show');
+        clearTimeout(tt);
+        tt = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+
+    function run(i) {
+        var it = items[i];
+        var els = g.querySelectorAll('.seg');
+        els.forEach(function (e) { e.classList.remove('on'); });
+        els[i].classList.add('on');
+        setTimeout(function () { els[i].classList.remove('on'); }, 250);
+        stage.classList.add('closed');
+        say(it.m);
+        // Kirim action ke Pawn via mobile CEF
+        _cefEmit('radial:action', it.id);
+    }
+
+    // Terima event dari Pawn: radial:open → tampilkan menu
+    _cefOn('radial:open', function () {
+        stage.classList.remove('closed');
+    });
+
+    // Terima event dari Pawn: radial:close → sembunyikan menu
+    _cefOn('radial:close', function () {
+        stage.classList.add('closed');
+    });
+
+    g.addEventListener('click', function (e) {
+        var s = e.target.closest('.seg');
+        if (s) run(+s.dataset.i);
+    });
+
+    g.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.i) {
+            e.preventDefault();
+            run(+e.target.dataset.i);
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !stage.classList.contains('closed')) {
+            run(2); // item index 2 = CLOSE
+        } else if (e.key === 'm' || e.key === 'M') {
+            stage.classList.remove('closed');
+        } else if (!stage.classList.contains('closed')) {
+            var m = { '1': 0, '2': 4, '3': 1, '4': 3 }[e.key];
+            if (m !== undefined) run(m);
+        }
+    });
+}());
+</script>
+</body>
+</html>
