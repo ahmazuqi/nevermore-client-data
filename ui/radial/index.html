@@ -321,6 +321,9 @@
                 <stop offset="0" stop-color="#16226f"/>
                 <stop offset="1" stop-color="#05061c"/>
             </radialGradient>
+            <clipPath id="logoClip">
+                <circle cx="400" cy="400" r="138"/>
+            </clipPath>
         </defs>
         <circle cx="400" cy="400" r="192" fill="#05061a" opacity=".12"/>
         <!-- cincin dekorasi luar -->
@@ -333,7 +336,8 @@
         <g id="logoCenter">
             <circle cx="400" cy="400" r="150" fill="url(#core)" opacity=".45"/>
             <g class="spin"><polygon id="hex" fill="none" stroke="#ff2e9a" stroke-width="2.5" opacity=".9"/></g>
-            <text class="dflt-p" id="dflt" x="400" y="420">PTRP</text>
+            <text class="dflt-p" id="dflt" x="400" y="420" style="display:none">PTRP</text>
+            <image id="logoImg" x="262" y="262" width="276" height="276" preserveAspectRatio="xMidYMid meet" clip-path="url(#logoClip)" href="logo.png"/>
             <circle class="logoRing" cx="400" cy="400" r="150"/>
         </g>
     </svg>
@@ -416,6 +420,13 @@
     var hp = [];
     for (k = 0; k < 6; k++) { hp.push(P(158, k * 60 - 30).join(',')); }
     document.getElementById('hex').setAttribute('points', hp.join(' '));
+
+    /* fallback logo */
+    var li = document.getElementById('logoImg');
+    li.addEventListener('error', function () {
+        li.style.display = 'none';
+        document.getElementById('dflt').style.display = 'block';
+    });
 
     // ── Mobile CEF bridge (samp-mobile-cef) ──────────────────────────────────
     // Mobile CEF menyuntikkan window.cef langsung; poll sampai tersedia.
